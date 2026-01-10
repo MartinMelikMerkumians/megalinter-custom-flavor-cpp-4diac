@@ -1,0 +1,16 @@
+name: "MegaLinter Custom Flavor: 4diac-forte-flavor"
+author: "Martin Melik Merkumians"
+description: "MegaLinter Custom Flavor 4diac-forte-flavor"
+outputs:
+  has_updated_sources:
+    description: "0 if no source file has been updated, 1 if source files has been updated"
+runs:
+  using: "docker"
+  # You can manually update the Docker image version here, or use the latest tag
+  image: "docker://ghcr.io/git@github.com:MartinMelikMerkumians/megalinter-custom-flavor-cpp-4diac/megalinter-custom-flavor:latest"
+  args:
+    - "-v"
+    - "/var/run/docker.sock:/var/run/docker.sock:rw"
+branding:
+  icon: "check"
+  color: "green"
