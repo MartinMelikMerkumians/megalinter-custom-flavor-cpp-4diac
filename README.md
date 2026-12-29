@@ -59,7 +59,7 @@ This custom flavor is automatically kept up to date with MegaLinter releases:
 
 1. **Automatic version sync**: The `check-new-megalinter-version` workflow runs daily, checks for new MegaLinter releases, and automatically creates matching releases in this repository.
 
-2. **Automated builds**: Each release triggers the `megalinter-custom-flavor-builder` workflow, which:
+2. **Automated builds**: The version checker explicitly dispatches the `megalinter-custom-flavor-builder` workflow after creating a release, which:
    - Builds a Docker image with only the selected linters
    - Publishes to GitHub Container Registry (ghcr.io)
    - Optionally publishes to Docker Hub (if credentials are configured)
@@ -71,13 +71,12 @@ This custom flavor is automatically kept up to date with MegaLinter releases:
 
 ## Configuration requirements
 
-### Required: Personal Access Token
+### Automatic version checking
 
-For automatic version checking to work, a `PAT_TOKEN` secret must be configured as a **repository-scoped fine-grained token** with:
-- **Repository access**: Only select repositories (select this repository)
-- **Repository permissions**:
-  - Contents: Read and write
-  - Actions: Read and write
+The version checker uses the built-in repository `GITHUB_TOKEN` to create releases
+and explicitly dispatch the builder workflow. Its workflow permissions are
+`contents: write` and `actions: write`. No personal access token is required.
+The builder has its own `packages: write` permission for GHCR publishing.
 
 See the [Custom Flavors documentation](https://megalinter.io/beta/custom-flavors/) for detailed setup instructions.
 
