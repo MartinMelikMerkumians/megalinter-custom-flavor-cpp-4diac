@@ -103,6 +103,15 @@ jobs:
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
         continue-on-error: true
 
+      # Docker repository names must be lowercase, unlike GitHub repository names.
+      - name: Normalize repository name for Docker
+        id: normalize-repo
+        shell: bash
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          echo "repository=${REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
       - name: Build MegaLinter Custom Flavor
         uses: oxsecurity/megalinter/flavors/custom-builder@main
         with:
@@ -113,6 +122,6 @@ jobs:
           dockerhub-repo: ${{ vars.DOCKERHUB_REPO }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CUSTOM_FLAVOR_BUILD_REPO: ${{ github.repository }}
+          CUSTOM_FLAVOR_BUILD_REPO: ${{ steps.normalize-repo.outputs.repository }}
           CUSTOM_FLAVOR_BUILD_REPO_URL: ${{ github.repositoryUrl }}
           CUSTOM_FLAVOR_BUILD_USER: ${{ github.actor }}
